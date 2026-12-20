@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+cov_annotate/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+playwright-report/
+test-results/
+
+# Environments & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Local DB / Logs / OS
+*.db
+*.sqlite3
+*.log
+.DS_Store

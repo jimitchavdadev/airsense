@@ -1,0 +1,20 @@
+groups:
+  - name: airsense_operational_alerts
+    rules:
+      - alert: AirSenseHighIngestionErrorRate
+        expr: rate(airsense_ingestion_errors_total[5m]) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated AirSense telemetry ingestion errors"
+          description: "Ingestion error rate exceeded 0.5/sec over 5m."
+
+      - alert: AirSenseCriticalAqiSpike
+        expr: airsense_station_latest_aqi > 200
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Station AQI in Very Unhealthy range"
+          description: "Station {{ $labels.station_code }} exceeded AQI 200."

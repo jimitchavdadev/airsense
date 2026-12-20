@@ -1,0 +1,45 @@
+{
+  "uid": "airsense-overview",
+  "title": "AirSense Pollution Intelligence",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Station Latest AQI",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "airsense_station_latest_aqi", "legendFormat": "{{station_code}}" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Total Telemetry Ingested",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "targets": [
+        { "expr": "sum(airsense_telemetry_ingested_total)" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Active Threshold Alerts",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "targets": [
+        { "expr": "airsense_active_alerts" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Ingestion Errors Rate",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 4 },
+      "targets": [
+        { "expr": "rate(airsense_ingestion_errors_total[5m])", "legendFormat": "{{reason}}" }
+      ]
+    }
+  ]
+}
